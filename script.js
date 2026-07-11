@@ -1,14 +1,44 @@
-// 送信ボタンを押したときにファイル選択、送信ボタンを非表示にし、やり直しボタンを表示する
-const Uploadform = document.getElementById('load-button')
-Uploadform.addEventListener('submit', function () {
-    document.querySelector('.form-container').style.display = 'none';
-    document.querySelector('.result').style.display = 'block';
-});
+document.addEventListener('DOMContentLoaded', function() {
+    const mainForm = document.getElementById('main-form');
+    if (mainForm) {
+        mainForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // フォームの通常の送信を中止
 
-// やり直しボタンをクリックしたときにファイル選択と送信ボタンを表示する
-document.getElementById('reset-button').addEventListener('click', function () {
-    document.querySelector('.result').style.display = 'none';
-    document.querySelector('.form-container').style.display = 'block';
+            // フォームのデータを取得
+            const romeText = document.getElementById('rome-text').value;
+            const nameText = document.getElementById('name-text').value;
+            const ymd = document.querySelector('input[name="ymd"]').value;
+            const bloodType = document.querySelector('select[name="blood-type"]').value;
+            const freeText = document.getElementById('free-text').value;
+            const imageInput = document.getElementById('file-input');
+
+            // sessionStorageにテキストデータを保存
+            sessionStorage.setItem('rome_text', romeText);
+            sessionStorage.setItem('name_text', nameText);
+            sessionStorage.setItem('ymd', ymd);
+            sessionStorage.setItem('blood_type', bloodType);
+            sessionStorage.setItem('free_text', freeText.replace(/\n/g, '\\n'));
+
+
+            const file = imageInput.files[0];
+            if (file) {
+                // 画像が選択されている場合
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    sessionStorage.setItem('image_data', e.target.result);
+                    // データの保存が完了したらページを移動
+                    window.location.href = 'result.html';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // 画像が選択されていない場合、プレビューのデフォルト画像を使用
+                const defaultImageSrc = document.getElementById('image-preview').src;
+                sessionStorage.setItem('image_data', defaultImageSrc);
+                // ページを移動
+                window.location.href = 'result.html';
+            }
+        });
+    }
 });
 
 
@@ -21,12 +51,6 @@ function insertTemplate() {
     
     // 自由記入欄にテンプレートテキストを挿入
     freeTextElement.value = templateText;
-}
-
-const backStr = document.querySelector(".backStr");
-const text = document.getElementById('back');
-for (let i = 0; i < 20; i++) {
-backStr.innerHTML += text.textContent;
 }
 
 // 入力された画像のプレビュー表示
@@ -43,6 +67,7 @@ function previewImage(event) {
 
         reader.readAsDataURL(input.files[0]);
     } else {
-        imagePreview.src = '';
+        // ファイルが選択されなかった場合、デフォルト画像に戻すなど
+        imagePreview.src = 'images/default/preview.png';
     }
 }

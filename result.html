@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title><?php echo isset($Name_text) ? $Name_text : ''; ?>のホームページ</title>
+    <title>生成結果</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/sidebar.css">
@@ -57,30 +57,24 @@
     <!-- メインカラム -->
     <div class="mainColumn">
         <div class="mainColumnTop">
-            <div  id="back" style="display: none;">
-                <?php echo isset($Rome_text) ? $Rome_text : ''; ?>
-                
-            </div>
+            <div  id="back" style="display: none;"></div>
             <div class="backStr"></div>
             <h1>
-                <?php echo isset($Name_text) ? $Name_text : ''; ?>のホームページ
+                <span id="name_header"></span>のホームページ
             </h1>
             <div class="topBody">
                 <!-- 左エリア -->
                 <div class="topBodyLeft">
-                    <!-- <img class="topProfileImg" src="./src/image/top.jpg" /> -->
-                    <?php if (isset($IMG_SRC)) : ?>
-                    <img class="topProfileImg" src="<?php echo $IMG_SRC; ?>" alt="" width="350" height="414">
-                    <?php endif; ?>
+                    <img class="topProfileImg" id="profile_image" src="images/default/woody.jpg" alt="プロフィール画像" width="350" height="414">
                     <div class="topProfileItem">
                         <div>
-                            <?php echo isset($Name_text) ? $Name_text : ''; ?>（<?php echo isset($Rome_text) ? $Rome_text : ''; ?>）
+                            <span id="name_text"></span>（<span id="rome_text"></span>）
                         </div>
                         <div>
-                            生年月日 <?php echo isset($formattedDate) ? $formattedDate : ''; ?>
+                            生年月日 <span id="birth_date"></span>
                         </div>
                         <div>
-                            血液型  <?php echo isset($bloodtype) ? $bloodtype : ''; ?>型   
+                            血液型  <span id="blood_type"></span>型   
                         </div>
                         <div>
                             <a href="#">
@@ -92,7 +86,7 @@
                         If you have any enquiries regarding my TV drama or film, or would like to make an enquiry concerning future projects, please do not hesitate to contact me through the following email address.
                     </div>
                     <div class="topProfileItem">
-                        mail:<a href="#"><?php echo isset($Rome_text) ? $Rome_text : ''; ?>@example.com</a>
+                        mail:<a id="email_link" href="#"></a>
                     </div>
                     <div class="topProfileItem">
                         <div>
@@ -121,8 +115,7 @@
                         ★★★ 最新情報 ★★★
                     </div>
                     <div class="topInfoItem">
-                        <div class="topInfoItemBody">
-                            <?php echo isset($Free_text) ? $Free_text : ''; ?>
+                        <div class="topInfoItemBody" id="free_text">
                         </div>
                     </div>
                     
@@ -140,12 +133,57 @@
         </div>
     </div>
     <script>
+        // 背景文字の生成
         const backStr = document.querySelector(".backStr");
-        const text = document.getElementById('back');
-        for (let i = 0; i < 500; i++) {
-        backStr.innerHTML += text.textContent;
+        const backTextElem = document.getElementById('back');
+        if (backTextElem) {
+            // sessionStorageからローマ字を取得して設定
+            const romeText = sessionStorage.getItem('rome_text');
+            if (romeText) {
+                backTextElem.textContent = romeText;
+                for (let i = 0; i < 500; i++) {
+                    backStr.innerHTML += romeText + " ";
+                }
+            }
         }
 
+        document.addEventListener('DOMContentLoaded', function() {
+            // sessionStorageからデータを取得
+            const name_text = sessionStorage.getItem('name_text');
+            const rome_text = sessionStorage.getItem('rome_text');
+            const image_data = sessionStorage.getItem('image_data');
+            const ymd = sessionStorage.getItem('ymd');
+            const blood_type = sessionStorage.getItem('blood_type');
+            const free_text = sessionStorage.getItem('free_text');
 
+            if (name_text) {
+                document.title = name_text + 'のホームページ';
+                document.getElementById('name_header').textContent = name_text;
+                document.getElementById('name_text').textContent = name_text;
+            }
+            if (rome_text) {
+                document.getElementById('rome_text').textContent = rome_text;
+                const email = rome_text.toLowerCase().replace(/\s/g, '.') + '@example.com';
+                const emailLink = document.getElementById('email_link');
+                emailLink.textContent = email;
+                emailLink.href = 'mailto:' + email;
+            }
+            if (image_data) {
+                document.getElementById('profile_image').src = image_data;
+            }
+            if (ymd) {
+                // 日付を日本語の「年月日」形式に変換
+                const date = new Date(ymd);
+                const formattedDate = date.getFullYear() + '年' + (date.getMonth() + 1) + '月' + date.getDate() + '日';
+                document.getElementById('birth_date').textContent = formattedDate;
+            }
+            if (blood_type) {
+                document.getElementById('blood_type').textContent = blood_type;
+            }
+            if (free_text) {
+                document.getElementById('free_text').innerHTML = free_text.replace(/\\n/g, '<br>');
+            }
+        });
       </script>  
 </body>
+</html>
