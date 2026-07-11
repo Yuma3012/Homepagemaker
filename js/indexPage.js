@@ -31,8 +31,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 };
                 reader.readAsDataURL(file);
             } else {
-                // 画像が選択されていない場合、プレビューのデフォルト画像を使用
-                const defaultImageSrc = document.getElementById('image-preview').src;
+                // 画像が選択されていない場合、woody.jpgのパスをセッションストレージに保存
+                const defaultImageSrc = 'images/default/woody.jpg';
                 sessionStorage.setItem('image_data', defaultImageSrc);
                 // ページを移動
                 window.location.href = 'result.html';
