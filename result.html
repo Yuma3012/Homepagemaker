@@ -3,13 +3,14 @@
 
 <head>
     <meta charset="utf-8">
-    <title><?php echo isset($Name_text) ? $Name_text : ''; ?>のホームページ</title>
+    <title>生成結果</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/default/woody.jpg" type="image/jpeg">
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/sidebar.css">
     <link rel="stylesheet" href="css/top.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="button.css">
+    <link rel="stylesheet" href="css/button.css">
 </head>
 
 <body>
@@ -51,36 +52,30 @@
                     管理者
                 </a>
             </li>
-            <button type="button" class="btn_submit" onclick= "location.href='index.html'">やり直し</button>
+                <button type="button" class="btn_submit" onclick= "location.href='index.html'">やり直し</button>
         </ul>
     </div>
     <!-- メインカラム -->
     <div class="mainColumn">
         <div class="mainColumnTop">
-            <div  id="back" style="display: none;">
-                <?php echo isset($Rome_text) ? $Rome_text : ''; ?>
-                
-            </div>
+            <div  id="back" style="display: none;"></div>
             <div class="backStr"></div>
             <h1>
-                <?php echo isset($Name_text) ? $Name_text : ''; ?>のホームページ
+                <span id="name_header"></span>のホームページ
             </h1>
             <div class="topBody">
                 <!-- 左エリア -->
                 <div class="topBodyLeft">
-                    <!-- <img class="topProfileImg" src="./src/image/top.jpg" /> -->
-                    <?php if (isset($IMG_SRC)) : ?>
-                    <img class="topProfileImg" src="<?php echo $IMG_SRC; ?>" alt="" width="350" height="414">
-                    <?php endif; ?>
+                    <img class="topProfileImg" id="profile_image" src="images/default/woody.jpg" alt="プロフィール画像" width="350" height="414">
                     <div class="topProfileItem">
                         <div>
-                            <?php echo isset($Name_text) ? $Name_text : ''; ?>（<?php echo isset($Rome_text) ? $Rome_text : ''; ?>）
+                            <span id="name_text"></span>（<span id="rome_text"></span>）
                         </div>
                         <div>
-                            生年月日 <?php echo isset($formattedDate) ? $formattedDate : ''; ?>
+                            生年月日 <span id="birth_date"></span>
                         </div>
                         <div>
-                            血液型  <?php echo isset($bloodtype) ? $bloodtype : ''; ?>型   
+                            血液型  <span id="blood_type"></span>型   
                         </div>
                         <div>
                             <a href="#">
@@ -92,7 +87,7 @@
                         If you have any enquiries regarding my TV drama or film, or would like to make an enquiry concerning future projects, please do not hesitate to contact me through the following email address.
                     </div>
                     <div class="topProfileItem">
-                        mail:<a href="#"><?php echo isset($Rome_text) ? $Rome_text : ''; ?>@example.com</a>
+                        mail:<a id="email_link" href="#"></a>
                     </div>
                     <div class="topProfileItem">
                         <div>
@@ -121,8 +116,7 @@
                         ★★★ 最新情報 ★★★
                     </div>
                     <div class="topInfoItem">
-                        <div class="topInfoItemBody">
-                            <?php echo isset($Free_text) ? $Free_text : ''; ?>
+                        <div class="topInfoItemBody" id="free_text">
                         </div>
                     </div>
                     
@@ -139,13 +133,6 @@
             </div>
         </div>
     </div>
-    <script>
-        const backStr = document.querySelector(".backStr");
-        const text = document.getElementById('back');
-        for (let i = 0; i < 500; i++) {
-        backStr.innerHTML += text.textContent;
-        }
-
-
-      </script>  
+    <script src="js/resultPage.js" defer></script> 
 </body>
+</html>
